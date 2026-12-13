@@ -6,6 +6,18 @@ Grind tracker for World of Warcraft: Forever. Press START, kill mobs, and DWD te
 
 **Version 0.4.0.** English and German, switchable live in the settings. Please report what you see in game.
 
+<p align="center">
+  <img src="docs/img/dwd-01-mini.png" alt="The small window" width="49%">
+  <img src="docs/img/dwd-02-history.png" alt="History" width="49%">
+</p>
+<p align="center">
+  <img src="docs/img/dwd-03-compare.png" alt="Compare" width="49%">
+  <img src="docs/img/dwd-04-settings.png" alt="Settings" width="49%">
+</p>
+<p align="center">
+  <img src="docs/img/dwd-05-in-depth.png" alt="Advanced comparison with the in-depth window" width="98%">
+</p>
+
 [![YouTube](https://img.shields.io/badge/youtube-FF0000?logo=youtube)](https://www.youtube.com/@3mbr4ce) [![Ko-fi](https://img.shields.io/badge/ko--fi-FF5E5B?logo=kofi)](https://ko-fi.com/T1Y62C3ZJB) [![Linktree](https://img.shields.io/badge/linktree-43E55E?logo=linktree)](https://linktr.ee/3mbr4ce)
 
 ## Features
