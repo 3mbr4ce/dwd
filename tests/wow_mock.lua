@@ -36,7 +36,7 @@ for _, n in ipairs({"SetSize","SetPoint","ClearAllPoints","SetHeight","SetWidth"
   "SetOrientation","SetMinMaxValues","SetValueStep","SetObeyStepOnDrag","SetThumbTexture","SetBackdrop",
   "SetBackdropColor","SetBackdropBorderColor","RegisterEvent","StartMoving","StopMovingOrSizing","SetFrameLevel",
   "SetColorTexture","SetTexture","SetTexCoord","SetBlendMode","SetVertexColor","SetDrawLayer","SetFont",
-  "SetTextColor","SetJustifyH","SetAutoFocus","SetMaxLetters","SetTextInsets","HighlightText","SetFrameStrata","RegisterForClicks","SetHighlightTexture","SetAlpha","SetSelected","SetJustifyV","SetWordWrap","SetShadowOffset","SetShadowColor","SetOwner","SetAlpha"}) do KNOWN[n] = true end
+  "SetTextColor","SetJustifyH","SetAutoFocus","SetMaxLetters","SetTextInsets","HighlightText","SetFrameStrata","RegisterForClicks","SetHighlightTexture","SetAlpha","SetSelected","SetJustifyV","SetWordWrap","SetShadowOffset","SetShadowColor","SetOwner","SetAlpha","SetNormalTexture","SetPushedTexture"}) do KNOWN[n] = true end
 
 local Obj = {}
 Obj.__index = function(t, k)
@@ -101,3 +101,14 @@ function SendChatMessage(m, ch) said[#said + 1] = ch .. ":" .. m end
 function IsResting() return false end
 function InCombatLockdown() return false end
 function IsShiftKeyDown() return false end
+
+-- v0.4: game Options (Settings) API, ESC list
+UISpecialFrames = {}
+Settings = { cats = {} }
+function Settings.RegisterCanvasLayoutCategory(panel, name)
+  local c = { panel = panel, name = name, ID = name }
+  function c:GetID() return self.ID end
+  return c
+end
+function Settings.RegisterAddOnCategory(c) Settings.cats[#Settings.cats + 1] = c end
+function Settings.OpenToCategory(id) Settings.opened = id end

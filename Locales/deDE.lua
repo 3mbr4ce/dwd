@@ -92,7 +92,6 @@ DWD.Locales.deDE = {
   ["No sessions yet. Press START, kill mobs, press STOP: the session is saved here."] = "Noch keine Sitzungen. START drücken, Mobs töten, STOPP drücken: die Sitzung landet hier.",
   ["A / B: pick two sessions for Compare. Hover a row for details."] = "A / B: zwei Sitzungen für den Vergleich wählen. Maus über eine Zeile für Details.",
   ["Clear history"] = "Verlauf löschen",
-  ["Click again to clear"] = "Zum Löschen erneut klicken",
   ["Delete this session"] = "Diese Sitzung löschen",
   ["Compare as session A"] = "Als Sitzung A vergleichen",
   ["Compare as session B"] = "Als Sitzung B vergleichen",
@@ -188,8 +187,8 @@ DWD.Locales.deDE = {
   ["General"] = "Allgemein",
   ["Style"] = "Stil",
   ["Modern"] = "Modern",
-  ["Classic Forever"] = "Classic Forever",
-  ["Modern: flat dark look. Classic Forever: Blizzard dialog border, tinted background and red buttons like the vanilla UI."] = "Modern: flacher dunkler Look. Classic Forever: Blizzard-Rahmen, getönter Hintergrund und rote Knöpfe wie im Vanilla-UI.",
+  ["Blizzard"] = "Blizzard",
+  ["Modern: flat dark look. Blizzard: dialog border, tinted background, red buttons and gold text like the classic UI."] = "Modern: flacher dunkler Look. Blizzard: Dialograhmen, getönter Hintergrund, rote Knöpfe und goldene Schrift wie im klassischen UI.",
   ["Background opacity"] = "Hintergrund-Deckkraft",
   ["Window size"] = "Fenstergröße",
   ["Font size"] = "Schriftgröße",
@@ -307,7 +306,6 @@ local v3 = {
   ["Commands: /dwd (show/hide), /dwd start | stop | save, /dwd expand, /dwd lock | unlock, /dwd tour, /dwd status, /dwd check, /dwd help"] = "Befehle: /dwd (zeigen/ausblenden), /dwd start | stop | save, /dwd expand, /dwd lock | unlock, /dwd tour, /dwd status, /dwd check, /dwd help",
   ["Click a link and press Ctrl+C to copy it."] = "Link anklicken und mit Strg+C kopieren.",
   ["Version %s · made by %s"] = "Version %s · erstellt von %s",
-  ["Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Forever. I'm a pretty casual player: no extensive gold farming, no high-end raiding, but I know the game, my class and addons really well.\n\nDWD started with one question while grinding: how long until the next ding? It grew into a small session tracker that names, saves and compares your grind sessions, so you can see which spot really pays off.\n\nLately I've also been vibe coding my own apps and addons, like AWA for mining and herbalism. I build each one for the way I play, and I figured some of you might find them just as useful. Everything is free to use.\n\nIf DWD saves you time or just makes your grind a little easier, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."] = "Hey, ich bin 3mbr4ce. Gerade verbringe ich die meiste Zeit in WoW Forever. Ich spiele eher gemütlich: kein exzessives Goldfarmen, kein High-End-Raiden, aber ich kenne das Spiel, meine Klasse und Addons richtig gut.\n\nDWD begann mit einer Frage beim Grinden: Wie lange noch bis zum nächsten Ding? Daraus wurde ein kleiner Sitzungs-Tracker, der deine Grind-Sitzungen benennt, speichert und vergleicht, damit du siehst, welcher Spot sich wirklich lohnt.\n\nIn letzter Zeit vibe-code ich auch eigene Apps und Addons, zum Beispiel AWA für Bergbau und Kräuterkunde. Ich baue jedes davon so, wie ich spiele, und dachte mir, dass es einigen von euch genauso nützt. Alles ist kostenlos.\n\nWenn dir DWD Zeit spart oder das Grinden ein bisschen leichter macht, kannst du mir gern einen Kaffee spendieren (Link in meinem Linktree). Keine Verpflichtung, ich freue mich so oder so, dass du da bist.",
 
   -- XP bar / minimap
   ["XP not readable right now"] = "XP gerade nicht lesbar",
@@ -333,7 +331,7 @@ local v3 = {
   ["The key locks the window position, so you cannot drag it by accident."] = "Der Schlüssel sperrt die Fensterposition, damit du es nicht aus Versehen verschiebst.",
   ["/dwd opens and hides DWD from the chat. Rumour has it that clicking this little tag does something, too ..."] = "/dwd öffnet und versteckt DWD aus dem Chat. Man munkelt, ein Klick auf dieses kleine Schild macht auch etwas ...",
   ["+ opens the big window with History, Compare and Settings. - makes DWD small again."] = "+ öffnet das große Fenster mit Verlauf, Vergleich und Einstellungen. - macht DWD wieder klein.",
-  ["X hides DWD. Type /dwd or use the minimap button to bring it back. ESC never closes DWD."] = "X blendet DWD aus. Mit /dwd oder dem Minikarten-Knopf holst du es zurück. ESC schließt DWD nie.",
+  ["X or ESC hides DWD. Type /dwd or use the minimap button to bring it back."] = "X oder ESC blendet DWD aus. Mit /dwd oder dem Minikarten-Knopf holst du es zurück.",
   ["Time to next level: how long you still need at the pace of this session's mob-kill XP."] = "Zeit bis Level-up: wie lange du im Tempo der Mob-Kill-XP dieser Sitzung noch brauchst.",
   ["Kills left: how many kills of your average XP you still need."] = "Kills übrig: wie viele Kills mit deiner Durchschnitts-XP du noch brauchst.",
   ["The status: READY, RUNNING, NOT SAVED or LEVEL UP. MAX LEVEL, XP OFF and XP HIDDEN tell you when DWD cannot measure."] = "Der Status: BEREIT, LÄUFT, NICHT GESPEICHERT oder LEVEL-UP. MAX-LEVEL, XP AUS und XP VERSTECKT zeigen, wenn DWD nicht messen kann.",
@@ -354,7 +352,7 @@ local v3 = {
   ["Advanced comparison: the simulator plays a session on with your own length and breaks, for A and B side by side."] = "Erweiterter Vergleich: Der Simulator spielt eine Sitzung mit deiner Länge und deinen Pausen weiter, für A und B nebeneinander.",
   ["The in-depth window: every kill in order with mob and XP, XP per mob, and detailed numbers for A or B."] = "Das Detailfenster: jeder Kill der Reihe nach mit Mob und XP, XP pro Mob und Detailzahlen für A oder B.",
   ["Settings are sorted into sub-tabs."] = "Die Einstellungen sind in Unterreiter sortiert.",
-  ["Appearance: Modern or Classic Forever style, background opacity, window size and font size."] = "Aussehen: Stil Modern oder Classic Forever, Hintergrund-Deckkraft, Fenstergröße und Schriftgröße.",
+  ["Appearance: Modern or Blizzard look, background opacity, window size and font size."] = "Aussehen: Look Modern oder Blizzard, Hintergrund-Deckkraft, Fenstergröße und Schriftgröße.",
   ["Layout: your small window, live. Click any part to remove it or bring it back, drag the = grip to move a row."] = "Layout: dein kleines Fenster, live. Klicke einen Teil zum Entfernen oder Zurückholen, ziehe am =-Griff, um eine Zeile zu verschieben.",
   ["XP bar: an optional segmented XP bar under DWD, with segments, size and colour to choose."] = "XP-Leiste: eine optionale Segment-XP-Leiste unter DWD mit wählbaren Segmenten, Größe und Farbe.",
   ["Visibility: hide DWD in combat or show it only in combat, hide it while resting, fade it out, and the minimap button."] = "Sichtbarkeit: DWD im Kampf ausblenden oder nur im Kampf zeigen, beim Ausruhen ausblenden, verblassen lassen und der Minikarten-Knopf.",
@@ -366,3 +364,37 @@ local v3 = {
   ["That's it! Press START and go farm. Good luck with your next ding!"] = "Das war's! Drück START und ab zum Farmen. Viel Glück beim nächsten Ding!",
 }
 for k, v in pairs(v3) do DWD.Locales.deDE[k] = v end
+
+
+-- v0.4
+local v4 = {
+  ["Grind tracker for WoW: Forever"] = "Grind-Tracker für WoW: Forever",
+  ["Demo mode: made-up data for trying DWD out and for screenshots (nothing is saved)"] = "Demo-Modus: erfundene Daten zum Ausprobieren und für Screenshots (nichts wird gespeichert)",
+  ["Demo mode on: made-up data only, nothing is saved."] = "Demo-Modus an: nur erfundene Daten, nichts wird gespeichert.",
+  ["Demo mode off: your own data is back."] = "Demo-Modus aus: deine eigenen Daten sind zurück.",
+  ["Demo mode: nothing is saved."] = "Demo-Modus: nichts wird gespeichert.",
+  ["Demo mode is on: turn it off in Settings > General to track."] = "Der Demo-Modus ist an: unter Einstellungen > Allgemein ausschalten, um zu messen.",
+  ["demo mode on / off (made-up data)"] = "Demo-Modus an / aus (erfundene Daten)",
+  ["open the settings"] = "Einstellungen öffnen",
+  ["DWD's page in the game's Options > AddOns"] = "DWDs Seite unter Optionen > AddOns im Spiel",
+  ["Commands: /dwd (show/hide), /dwd start | stop | save, /dwd expand, /dwd settings, /dwd about, /dwd demo, /dwd tour, /dwd lock | unlock, /dwd status, /dwd check, /dwd help"] = "Befehle: /dwd (zeigen/ausblenden), /dwd start | stop | save, /dwd expand, /dwd settings, /dwd about, /dwd demo, /dwd tour, /dwd lock | unlock, /dwd status, /dwd check, /dwd help",
+  ["Open in game Options"] = "In den Spieloptionen öffnen",
+  ["Open DWD settings"] = "DWD-Einstellungen öffnen",
+  ["Open history"] = "Verlauf öffnen",
+  ["Version"] = "Version",
+  ["by"] = "von",
+  ["DWD shows the time and kills left to your next level and keeps, names and compares your grind sessions. All settings are in DWD's own window."] = "DWD zeigt Zeit und Kills bis zum nächsten Level und speichert, benennt und vergleicht deine Grind-Sitzungen. Alle Einstellungen sind in DWDs eigenem Fenster.",
+  ["Left-click: open"] = "Linksklick: öffnen",
+  ["Running %s · %s XP · %s to level"] = "Läuft %s · %s XP · %s bis Level-up",
+  ["Not saved yet: %s XP in %s"] = "Noch nicht gespeichert: %s XP in %s",
+  ["Ready · %d sessions saved"] = "Bereit · %d Sitzungen gespeichert",
+  ["Drag to resize. Double-click: default size."] = "Ziehen zum Ändern der Größe. Doppelklick: Standardgröße.",
+  ["X or ESC hides DWD. Type /dwd or use the minimap button to bring it back."] = "X oder ESC blendet DWD aus. Mit /dwd oder dem Minikarten-Knopf holst du es zurück.",
+  ["Appearance: Modern or Blizzard look, background opacity, window size and font size."] = "Aussehen: Look Modern oder Blizzard, Hintergrund-Deckkraft, Fenstergröße und Schriftgröße.",
+  ["Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Forever. I'm a pretty casual player, but I know the game, my class and addons really well.\n\nDWD started with one question while grinding: how long until the next ding? It shows the time and kills left to your next level, and names, saves and compares your grind sessions, so you can see which spot really pays off.\n\nI build my addons for the way I play (DSD for world PvP, DWD for grinding, AWA for mining and herbalism) and figured some of you might enjoy them too. Everything is free to use. If DWD makes your grinding a little more fun, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."] = "Hey, ich bin 3mbr4ce. Gerade verbringe ich die meiste Zeit in WoW Forever. Ich spiele eher gemütlich, kenne aber das Spiel, meine Klasse und Addons richtig gut.\n\nDWD begann mit einer Frage beim Grinden: Wie lange noch bis zum nächsten Ding? Es zeigt Zeit und Kills bis zum nächsten Level und benennt, speichert und vergleicht deine Grind-Sitzungen, damit du siehst, welcher Spot sich wirklich lohnt.\n\nIch baue meine Addons so, wie ich spiele (DSD für World-PvP, DWD fürs Grinden, AWA für Bergbau und Kräuterkunde), und dachte mir, dass sie einigen von euch auch gefallen. Alles ist kostenlos. Wenn DWD dein Grinden ein bisschen spaßiger macht, kannst du mir gern einen Kaffee spendieren (Link in meinem Linktree). Keine Verpflichtung, ich freue mich so oder so, dass du da bist.",
+}
+v4["Demo mode fills DWD with made-up sessions, great for trying everything out or for screenshots. Nothing is saved, your own data comes back when you turn it off."] = "Der Demo-Modus füllt DWD mit erfundenen Sitzungen, ideal zum Ausprobieren oder für Screenshots. Nichts wird gespeichert, deine eigenen Daten kommen zurück, sobald du ihn ausschaltest."
+v4["DWD also has its own page in the game's Options > AddOns, with the same links to copy. /dwd about takes you there."] = "DWD hat auch eine eigene Seite unter Optionen > AddOns im Spiel, mit denselben Links zum Kopieren. /dwd about bringt dich dorthin."
+v4["Drag this corner to make the big window wider or taller. Double-click it for the default size."] = "Zieh an dieser Ecke, um das große Fenster breiter oder höher zu machen. Doppelklick: Standardgröße."
+v4["General: start this tour again any time (or type /dwd tour), lock the window, clear the history."] = "Allgemein: diese Tour jederzeit neu starten (oder /dwd tour), Fenster sperren, Verlauf löschen."
+for k, v in pairs(v4) do DWD.Locales.deDE[k] = v end

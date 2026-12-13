@@ -48,6 +48,9 @@ DB.DEFAULTS = {
   minimapAngle = 220,
   -- tour
   tourSeen = false,
+  -- big window size (resize grip)
+  expWidth = 620,
+  expExtraH = 0,
 }
 
 local function copy(v)
@@ -99,10 +102,21 @@ function DB.settings()
 end
 
 function DB.history()
+  if DWD.Demo and DWD.Demo.on then return DWD.Demo.history end
   return DB.ensure().history
 end
 
+-- demo mode never changes saved data
+local function demoBlocked()
+  if DWD.Demo and DWD.Demo.on then
+    if DWD.UI then DWD.UI.say(DWD.L["Demo mode: nothing is saved."]) end
+    return true
+  end
+  return false
+end
+
 function DB.addRecord(rec)
+  if demoBlocked() then return rec end
   local db = DB.ensure()
   rec.id = db.nextId
   db.nextId = db.nextId + 1
@@ -119,17 +133,20 @@ function DB.findRecord(id)
 end
 
 function DB.deleteRecord(id)
+  if demoBlocked() then return false end
   local _, i = DB.findRecord(id)
-  if i then table.remove(DWDDB.history, i) return true end
+  if i then table.remove(DB.ensure().history, i) return true end
   return false
 end
 
 function DB.renameRecord(id, name)
+  if demoBlocked() then return false end
   local r = DB.findRecord(id)
   if r then r.name = name return true end
   return false
 end
 
 function DB.clearHistory()
+  if demoBlocked() then return end
   DB.ensure().history = {}
 end

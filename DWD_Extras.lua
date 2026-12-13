@@ -47,6 +47,7 @@ local function buildXPBar()
   bar:SetScript("OnEnter", function(self)
     if not GameTooltip then return end
     local xp, max = Core.readXP()
+    if DWD.Demo and DWD.Demo.on then xp, max = 41230, 66500 end
     GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
     if not xp or not max or max <= 0 then
       GameTooltip:SetText(L["XP not readable right now"], 1, 1, 1)
@@ -117,6 +118,21 @@ function Extras.refreshXPBar()
   if not bar or not bar:IsShown() or not bar.n then return end
   local s = DB.settings()
   local col = barColor()
+  if DWD.Demo and DWD.Demo.on then
+    local f, r, from = DWD.Demo.xpBar()
+    for i = 1, bar.n do
+      local sg = bar.segs[i]
+      local s0, s1 = (i - 1) / bar.n, i / bar.n
+      sg.bg:SetColorTexture(0, 0, 0, 0.55)
+      sg.fill:SetColorTexture(col[1], col[2], col[3], 1)
+      sg.rested:SetColorTexture(col[1], col[2], col[3], 0.35)
+      sg.session:SetColorTexture(1, 1, 1, 0.28)
+      span(sg.fill, sg, 0, f, s0, s1, sg.w)
+      if s.xpRested then span(sg.rested, sg, f, r, s0, s1, sg.w) else sg.rested:Hide() end
+      if s.xpSession then span(sg.session, sg, from, f, s0, s1, sg.w) else sg.session:Hide() end
+    end
+    return
+  end
   local xp, max = Core.readXP()
   local frac = (xp and max and max > 0) and xp / max or 0
   local restedTo = frac
@@ -163,7 +179,9 @@ function Extras.updateVisibility()
   if want then
     if not f:IsShown() then f:Show() UI.layout() UI.refreshAll() end
   else
+    ui.ruleHide = true
     f:Hide()
+    ui.ruleHide = false
   end
   Extras.applyFade(true)
 end
@@ -195,6 +213,18 @@ end
 ----------------------------------------------------------------------------------------------------
 -- Minimap button (no library needed)
 ----------------------------------------------------------------------------------------------------
+
+-- one live line for the minimap tooltip
+function Extras.liveLine()
+  local c = (DWD.Demo and DWD.Demo.on) and DWD.Demo.compute() or Core.compute(GetTime())
+  if c.state == "running" then
+    return string.format(L["Running %s · %s XP · %s to level"], UI.duration(c.elapsed), UI.int(c.xpGained),
+      c.timeLeft and UI.duration(c.timeLeft) or "--:--")
+  elseif c.state == "stopped" or c.state == "levelup" then
+    return string.format(L["Not saved yet: %s XP in %s"], UI.int(c.xpGained), UI.duration(c.elapsed))
+  end
+  return string.format(L["Ready · %d sessions saved"], #DB.history())
+end
 
 local function placeMinimapButton()
   local b = ui.minimapButton
@@ -233,7 +263,7 @@ local function buildMinimapButton()
       UI.setExpanded(true)
       UI.selectTab("settings")
     else
-      UI.show(not DB.settings().shown)
+      UI.show()
     end
   end)
   b:SetScript("OnDragStart", function(self)
@@ -251,9 +281,10 @@ local function buildMinimapButton()
     if not GameTooltip then return end
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
     GameTooltip:SetText("DWD — Ding When Done", 1, 0.82, 0)
-    GameTooltip:AddLine(L["Left-click: show / hide"], 1, 1, 1)
-    GameTooltip:AddLine(L["Right-click: settings"], 1, 1, 1)
-    GameTooltip:AddLine(L["Drag: move the button"], 0.7, 0.7, 0.7)
+    GameTooltip:AddLine(Extras.liveLine(), 1, 1, 1)
+    GameTooltip:AddLine(L["Left-click: open"], 0.8, 0.8, 0.8)
+    GameTooltip:AddLine(L["Right-click: settings"], 0.8, 0.8, 0.8)
+    GameTooltip:AddLine(L["Drag: move the button"], 0.6, 0.6, 0.6)
     GameTooltip:Show()
   end)
   b:SetScript("OnLeave", function(self)

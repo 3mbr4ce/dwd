@@ -1,24 +1,29 @@
 ## Interface: 16001
 ## Title: DWD - Ding When Done
 ## Title-deDE: DWD - Ding When Done
-## Notes: Grind checker for WoW: Forever. START, kill mobs, STOP: time and kills to the next level from your mob-kill XP. Name and save sessions, compare them, simulate breaks, XP bar, minimap button (/dwd).
-## Notes-deDE: Grind-Checker für WoW: Forever. START, Mobs töten, STOPP: Zeit und Kills bis zum nächsten Level aus deiner Mob-Kill-XP. Sitzungen benennen, speichern und vergleichen, Pausen simulieren, XP-Leiste, Minikarten-Knopf (/dwd).
+## Notes: Grind tracker for World of Warcraft: Forever. Time and kills left to your next level, named sessions, history, compare, XP bar and more (/dwd).
+## Notes-deDE: Grind-Tracker für World of Warcraft: Forever. Zeit und Kills bis zum nächsten Level, benannte Sitzungen, Verlauf, Vergleich, XP-Leiste und mehr (/dwd).
 ## Author: 3mbr4ce
-## Version: 0.3.0
+## Version: 0.4.0
 ## X-License: All Rights Reserved
-## X-Website: https://github.com/3mbr4ce/DWD
+## X-Website: https://github.com/3mbr4ce/dwd
 ## SavedVariables: DWDDB
 ## IconTexture: Interface\AddOns\DWD\Media\Icon
+## AddonCompartmentFunc: DWD_OnAddonCompartmentClick
+## Category: Leveling
 
 Locales\enUS.lua
 Locales\deDE.lua
 DWD_Style.lua
+DWD_Widgets.lua
 DWD_Core.lua
 DWD_Stats.lua
 DWD_DB.lua
+DWD_Demo.lua
 DWD_UI.lua
 DWD_Mini.lua
 DWD_Tabs.lua
 DWD_Extras.lua
 DWD_Tour.lua
+DWD_Options.lua
 DWD.lua

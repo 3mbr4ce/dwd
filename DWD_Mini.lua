@@ -54,9 +54,16 @@ function Mini.build(root, opts)
   el.icon:SetSize(28, 28)
   el.icon:SetTexture(UI.MEDIA .. "Icon")
 
-  el.title = Style.text(header, 13, "amberText")
-  UI.lt(el.title, "DWD — Ding When Done")
-  if el.title.SetWordWrap then el.title:SetWordWrap(false) end
+  -- title: "DWD" + "— Ding When Done"; in the big window also a sub line
+  el.title = Style.text(header, 16, "amberText")
+  el.title:SetText("DWD")
+  el.fullName = Style.text(header, 12, "textPri")
+  el.fullName:SetText("— Ding When Done")
+  el.fullName:SetJustifyH("LEFT")
+  if el.fullName.SetWordWrap then el.fullName:SetWordWrap(false) end
+  el.sub = Style.text(header, 10, "textMuted")
+  el.sub:SetJustifyH("LEFT")
+  if el.sub.SetWordWrap then el.sub:SetWordWrap(false) end
 
   -- "/dwd" is a hidden button (easter egg)
   el.slash = CreateFrame("Button", nil, header)
@@ -268,7 +275,7 @@ function Mini.headerVisible()
 end
 
 -- width: inner width of the block. Returns the height it uses.
-function Mini.layout(inst, width)
+function Mini.layout(inst, width, big)
   local s = DB.settings()
   local h = s.miniHidden
   local preview = inst.preview
@@ -296,20 +303,34 @@ function Mini.layout(inst, width)
     inst.header:Show()
     inst.header:SetPoint("TOPLEFT", inst.root, "TOPLEFT", 0, 0)
     inst.header:SetPoint("TOPRIGHT", inst.root, "TOPRIGHT", 0, 0)
-    inst.header:SetHeight(compact and 30 or Mini.HEADER_H)
+    local headerH = big and 46 or (compact and 30 or Mini.HEADER_H)
+    inst.header:SetHeight(headerH)
     inst.close:SetPoint("RIGHT", inst.header, "RIGHT", -8, 0)
     inst.expand:SetPoint("RIGHT", inst.close, "LEFT", -4, 0)
     local x = 8
     show(el.icon, "icon")
     el.icon:ClearAllPoints()
-    el.icon:SetSize(compact and 22 or 28, compact and 22 or 28)
+    local iconS = big and 34 or (compact and 22 or 28)
+    el.icon:SetSize(iconS, iconS)
     if vis("icon") then
       el.icon:SetPoint("LEFT", inst.header, "LEFT", x, 0)
-      x = x + (compact and 22 or 28) + 8
+      x = x + iconS + 8
     end
     show(el.title, "title")
+    show(el.fullName, "title")
     el.title:ClearAllPoints()
-    el.title:SetPoint("LEFT", inst.header, "LEFT", x, 0)
+    el.sub:ClearAllPoints()
+    if big and vis("title") then
+      el.title:SetPoint("TOPLEFT", inst.header, "TOPLEFT", x, -7)
+      el.sub:SetPoint("TOPLEFT", el.title, "BOTTOMLEFT", 0, -3)
+      el.sub:SetText(string.format("%s  ·  /dwd  ·  v%s", L["Grind tracker for WoW: Forever"], DWD.VERSION))
+      el.sub:Show()
+    else
+      el.title:SetPoint("LEFT", inst.header, "LEFT", x, 0)
+      el.sub:Hide()
+    end
+    el.fullName:ClearAllPoints()
+    el.fullName:SetPoint("BOTTOMLEFT", el.title, "BOTTOMRIGHT", 6, 1)
     local right = inst.expand
     show(el.lock, "lock")
     el.lock:ClearAllPoints()
@@ -323,8 +344,9 @@ function Mini.layout(inst, width)
       el.slash:SetPoint("RIGHT", right, "LEFT", -4, 0)
       right = el.slash
     end
-    el.title:SetPoint("RIGHT", right, "LEFT", -6, 0)
-    y = -((compact and 30 or Mini.HEADER_H) + 4)
+    el.fullName:SetPoint("RIGHT", right, "LEFT", -6, 0)
+    el.sub:SetPoint("RIGHT", right, "LEFT", -6, 0)
+    y = -(headerH + 4)
   else
     inst.header:Hide()
   end

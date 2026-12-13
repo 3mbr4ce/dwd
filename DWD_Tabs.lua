@@ -12,6 +12,7 @@ local ui = UI.ui
 UI.sel = { a = nil, b = nil }      -- record ids picked for Compare ("live" = current session)
 
 function UI.liveRecord()
+  if DWD.Demo and DWD.Demo.on then return DWD.Demo.live end
   local S = Core.S
   if S.state == "ready" or S.archived or (S.kills or 0) == 0 then return nil end
   local r = Core.record(GetTime())
@@ -100,6 +101,11 @@ local function armConfirm(btn, key, confirmKey, fn)
     else
       self.armedAt = now
       UI.lt(self, confirmKey)
+      if C_Timer and C_Timer.After then
+        C_Timer.After(4, function()
+          if self.armedAt == now then self.armedAt = nil UI.lt(self, key) end
+        end)
+      end
     end
   end)
   btn:HookScript("OnHide", function(self)
@@ -123,7 +129,7 @@ local function buildHistory()
     { w = 50, key = "Time", justify = "RIGHT" }, { w = 40, key = "Kills", justify = "RIGHT" },
     { w = 56, key = "XP", justify = "RIGHT" }, { w = 52, key = "XP/min", justify = "RIGHT" },
   }
-  P.list = UI.list(page, 14, 18, cols, {
+  P.list = UI.list(page, 40, 18, cols, {
     header = true,
     tooltip = recordTooltip,
     onClick = function(item)
@@ -195,7 +201,7 @@ local function buildHistory()
 
   P.clear = UI.button(page, 120, 20, "Clear history", "dangerHover")
   P.clear:SetPoint("TOPRIGHT", P.list, "BOTTOMRIGHT", 0, -8)
-  armConfirm(P.clear, "Clear history", "Click again to clear", function()
+  armConfirm(P.clear, "Clear history", "Sure? Click again", function()
     DB.clearHistory()
     validateSelection()
     UI.say(L["History cleared."])
@@ -215,6 +221,11 @@ local function buildHistory()
     end
     P.list:SetEmptyText(L["No sessions yet. Press START, kill mobs, press STOP: the session is saved here."])
     P.list:SetData(data, true)
+  end
+
+  -- the list grows with the window (resize grip)
+  P.onResize = function(_, h)
+    P.list:SetVisibleRows(math.floor((h - 32 - 48 - 18 - 4) / 18))
   end
 
   P.frame = page
@@ -746,10 +757,17 @@ function UI.applyAppearance()
   if DWD.Extras then DWD.Extras.applyAll() end
 end
 
-UI.ABOUT_TEXT = "Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Forever. I'm a pretty casual player: no extensive gold farming, no high-end raiding, but I know the game, my class and addons really well.\n\nDWD started with one question while grinding: how long until the next ding? It grew into a small session tracker that names, saves and compares your grind sessions, so you can see which spot really pays off.\n\nLately I've also been vibe coding my own apps and addons, like AWA for mining and herbalism. I build each one for the way I play, and I figured some of you might find them just as useful. Everything is free to use.\n\nIf DWD saves you time or just makes your grind a little easier, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."
+UI.ABOUT_TEXT = "Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Forever. I'm a pretty casual player, "
+  .. "but I know the game, my class and addons really well.\n\n"
+  .. "DWD started with one question while grinding: how long until the next ding? It shows the time and kills left "
+  .. "to your next level, and names, saves and compares your grind sessions, so you can see which spot really pays off.\n\n"
+  .. "I build my addons for the way I play (DSD for world PvP, DWD for grinding, AWA for mining and herbalism) "
+  .. "and figured some of you might enjoy them too. Everything is free to use. If DWD makes your grinding a little "
+  .. "more fun, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."
 
 UI.LINKS = {
   { "Linktree", "https://linktr.ee/3mbr4ce" },
+  { "YouTube", "https://www.youtube.com/@3mbr4ce" },
   { "DSD (GitHub)", "https://github.com/3mbr4ce/dsd" },
   { "DWD (GitHub)", "https://github.com/3mbr4ce/dwd" },
   { "AWA (GitHub)", "https://github.com/3mbr4ce/AWA" },
@@ -760,7 +778,7 @@ local function linkBox(parent, url)
   local eb = Style.panel("EditBox", nil, parent, "track")
   eb.noOpacity = true
   Style.applyPanel(eb)
-  eb:SetHeight(20)
+  eb:SetHeight(18)
   eb:SetAutoFocus(false)
   eb:SetTextInsets(6, 6, 0, 0)
   eb:SetFont(STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", 11, "")
@@ -814,14 +832,14 @@ local function buildSettings()
   local styleCap = caption(ap, "Style")
   styleCap:SetPoint("TOPLEFT", ap, "TOPLEFT", 12, -12)
   P.skinBar = UI.tabBar(ap, {
-    { key = "Modern", value = "modern" }, { key = "Classic Forever", value = "classic" },
+    { key = "Modern", value = "modern" }, { key = "Blizzard", value = "classic" },
   }, 130, 22, function(v)
     DB.settings().skin = v
     UI.applyAppearance()
     UI.refreshAll()
   end)
   P.skinBar:SetPoint("TOPLEFT", styleCap, "BOTTOMLEFT", 0, -6)
-  local skinDesc = desc(ap, "Modern: flat dark look. Classic Forever: Blizzard dialog border, tinted background and red buttons like the vanilla UI.")
+  local skinDesc = desc(ap, "Modern: flat dark look. Blizzard: dialog border, tinted background, red buttons and gold text like the classic UI.")
   skinDesc:SetPoint("TOPLEFT", P.skinBar, "BOTTOMLEFT", 0, -6)
 
   P.sOpacity = UI.slider(ap, 260, "Background opacity", 30, 100, 5, pct, function(v)
@@ -1005,9 +1023,14 @@ local function buildSettings()
     DB.settings().debug = v
   end)
   P.cbDebug:SetPoint("TOPLEFT", P.cbLock, "BOTTOMLEFT", 0, -6)
+  P.cbDemo = UI.checkbox(gp, "Demo mode: made-up data for trying DWD out and for screenshots (nothing is saved)", function(v)
+    DWD.Demo.set(v)
+  end)
+  P.cbDemo:SetWidth(560)
+  P.cbDemo:SetPoint("TOPLEFT", P.cbDebug, "BOTTOMLEFT", 0, -6)
   P.clearAll = UI.button(gp, 140, 20, "Clear history", "dangerHover")
-  P.clearAll:SetPoint("TOPLEFT", P.cbDebug, "BOTTOMLEFT", 0, -14)
-  armConfirm(P.clearAll, "Clear history", "Click again to clear", function()
+  P.clearAll:SetPoint("TOPLEFT", P.cbDemo, "BOTTOMLEFT", 0, -14)
+  armConfirm(P.clearAll, "Clear history", "Sure? Click again", function()
     DB.clearHistory()
     validateSelection()
     UI.say(L["History cleared."])
@@ -1015,7 +1038,7 @@ local function buildSettings()
   end)
   P.histInfo = Style.text(gp, 10, "textMuted")
   P.histInfo:SetPoint("LEFT", P.clearAll, "RIGHT", 10, 0)
-  local slashInfo = desc(gp, "Commands: /dwd (show/hide), /dwd start | stop | save, /dwd expand, /dwd lock | unlock, /dwd tour, /dwd status, /dwd check, /dwd help")
+  local slashInfo = desc(gp, "Commands: /dwd (show/hide), /dwd start | stop | save, /dwd expand, /dwd settings, /dwd about, /dwd demo, /dwd tour, /dwd lock | unlock, /dwd status, /dwd check, /dwd help")
   slashInfo:SetPoint("TOPLEFT", P.clearAll, "BOTTOMLEFT", 0, -16)
   P.version = Style.text(gp, 10, "textMuted")
   P.version:SetPoint("TOPLEFT", slashInfo, "BOTTOMLEFT", 0, -10)
@@ -1041,7 +1064,7 @@ local function buildSettings()
   local prev = P.aboutText
   for i, link in ipairs(UI.LINKS) do
     local lab = Style.text(ab, 11, "textSec")
-    lab:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -12 or -6)
+    lab:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, i == 1 and -10 or -5)
     lab:SetWidth(130)
     lab:SetJustifyH("LEFT")
     lab:SetText(link[1])
@@ -1052,6 +1075,9 @@ local function buildSettings()
   end
   local copyHint = desc(ab, "Click a link and press Ctrl+C to copy it.", 400)
   copyHint:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -8)
+  P.optionsBtn = UI.button(ab, 190, 20, "Open in game Options", "slate")
+  P.optionsBtn:SetPoint("TOPRIGHT", ab, "TOPRIGHT", -12, -12)
+  P.optionsBtn:SetScript("OnClick", function() if DWD.Options then DWD.Options.open() end end)
 
   function P.refresh()
     local s = DB.settings()
@@ -1087,6 +1113,7 @@ local function buildSettings()
     P.cbStrict:SetChecked(s.strictKills)
     P.cbLock:SetChecked(s.locked)
     P.cbDebug:SetChecked(s.debug)
+    P.cbDemo:SetChecked(DWD.Demo and DWD.Demo.on)
     P.histInfo:SetText(string.format(L["%d sessions saved"], #DB.history()))
     P.version:SetText("DWD " .. UI.VERSION .. " · 3mbr4ce")
     P.aboutBy:SetText(string.format(L["Version %s · made by %s"], UI.VERSION, "3mbr4ce"))

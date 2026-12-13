@@ -1,6 +1,26 @@
-# DWD - Ding When Done: Changelog
+# Changelog
 
-## 0.3.0
+## 0.4.0 (2026-12-13)
+New
+* **Demo mode** (Settings > General or `/dwd demo`): ten made-up sessions, a running session, a filled XP bar and a
+  ready comparison. Nice for trying everything out and for screenshots. Nothing is saved, your own data is back as
+  soon as you turn it off.
+* **DWD in the game's Options > AddOns**: logo, buttons to open DWD's settings or history, the About text and links
+  to copy. `/dwd about` jumps there, Settings > About has a button for it too.
+* **ESC closes DWD**, like any other window.
+* **Resize grip** in the bottom-right corner of the big window: drag to make it wider or taller, double-click for the
+  default size. The history shows as many rows as fit.
+* **Addon compartment**: DWD is in the addon list under the minimap.
+* **Minimap button tooltip** shows what DWD is doing right now (running, not saved yet, or how many sessions are saved).
+* New icon and logo, bigger title bar with name, `/dwd` and version in the big window.
+* About text and links updated (Linktree, YouTube, DSD, DWD and AWA on GitHub).
+* Tour: 39 steps, now also for demo mode, the Options page and the resize grip.
+
+Changed
+* The second look is now called **Blizzard** (was Classic Forever).
+* Dangerous buttons say "Sure? Click again" and go back to normal after 4 seconds.
+
+## 0.3.0 (2026-12-13)
 New
 * **STOP -> name -> SAVE.** STOP opens a popup with a default name (zone + date) you can change. SAVE (or Enter) stores
   the session in the history under that name and starts a fresh session. DISCARD (click twice) throws it away.
@@ -32,7 +52,7 @@ Changed
 * `/dwd reset` now discards the stopped session; new `/dwd save`, `/dwd discard`, `/dwd tour`.
 * Saved position is now the window's top-left corner (older positions are converted on the first load).
 
-## 0.2.0
+## 0.2.0 (2026-12-13)
 New
 * **Session total** in the timer's bottom line: "Total: N XP", all mob-kill XP since START.
 * **+ / - toggle** next to the X: DWD starts minimized; + opens the big window, - shrinks it again.
