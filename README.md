@@ -87,13 +87,25 @@ Lately I've also been vibe coding my own apps and addons, like [AWA](https://www
 for mining and herbalism. I build each one for the way I play, and I figured some of you might find them just as useful.
 Everything is free to use.
 
-If DWD saves you time or just makes your grind a little easier, feel free to buy me a coffee. No obligation at all,
-I'm glad you're here either way.
-
-* [YouTube](https://www.youtube.com/@3mbr4ce)
-* [Twitch](https://www.twitch.tv/3mbr4ce)
-* [Linktree](https://linktr.ee/3mbr4ce)
-
 See [CHANGELOG.md](CHANGELOG.md) for all changes.
 
-All rights reserved.
+## Author
+Made by **3mbr4ce** · [Linktree](https://linktr.ee/3mbr4ce)
+
+My addons for WoW Forever, all free:
+
+| Addon | What it does |
+|---|---|
+| [DSD - Deal Some Death](https://github.com/3mbr4ce/dsd) | world PvP kills, deaths and assists, kill streaks and an announcer, shared with your friends |
+| [DWD - Ding When Done](https://github.com/3mbr4ce/dwd) | grind tracker: time and kills left to your next level |
+| [AWA - Azeroth Weighing & Assay](https://github.com/3mbr4ce/AWA) | mining and herbalism sessions and what your haul is worth |
+
+## Support
+DWD is free. If it saves you some time or makes your grind a bit more fun, feel free to buy me a coffee. No obligation at all.
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/T1Y62C3ZJB)
+
+## License
+© 2026 3mbr4ce. All rights reserved. See [LICENSE](LICENSE).
+You may download DWD from its official pages (CurseForge and the GitHub releases) and use it in World of Warcraft.
+Please do not copy, modify or redistribute it without written permission.

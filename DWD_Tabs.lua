@@ -749,10 +749,10 @@ end
 UI.ABOUT_TEXT = "Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Forever. I'm a pretty casual player: no extensive gold farming, no high-end raiding, but I know the game, my class and addons really well.\n\nDWD started with one question while grinding: how long until the next ding? It grew into a small session tracker that names, saves and compares your grind sessions, so you can see which spot really pays off.\n\nLately I've also been vibe coding my own apps and addons, like AWA for mining and herbalism. I build each one for the way I play, and I figured some of you might find them just as useful. Everything is free to use.\n\nIf DWD saves you time or just makes your grind a little easier, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."
 
 UI.LINKS = {
-  { "YouTube", "https://www.youtube.com/@3mbr4ce" },
-  { "Twitch", "https://www.twitch.tv/3mbr4ce" },
   { "Linktree", "https://linktr.ee/3mbr4ce" },
-  { "AWA (CurseForge)", "https://www.curseforge.com/wow/addons/awa-azeroth-weighing-assay" },
+  { "DSD (GitHub)", "https://github.com/3mbr4ce/dsd" },
+  { "DWD (GitHub)", "https://github.com/3mbr4ce/dwd" },
+  { "AWA (GitHub)", "https://github.com/3mbr4ce/AWA" },
 }
 
 -- read-only text field: the URL can be selected and copied with Ctrl+C
