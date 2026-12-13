@@ -27,7 +27,6 @@ New
   The RESET button is gone: once stopped, the STOP button turns into SAVE. Level-ups open the popup too (without
   taking the keyboard). Unsaved sessions survive a reload and the popup comes back.
 * **History**: name column, rename with the pencil, A / B to add to Compare, x to delete.
-* **Easter egg**: click "/dwd" in the title bar.
 * **Window grows downwards**: the top-left corner is fixed, tabs of different height never move the window up.
 * **Advanced comparison in its own tall window** right of DWD (kill log, mobs, details for A or B, as many rows as fit).
   The simulator stays under the comparison table.

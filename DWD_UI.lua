@@ -205,14 +205,6 @@ function UI.show(show)
   if show then UI.layout() UI.refreshAll() end
 end
 
--- "/dwd" in the title bar: a little joke for the people around you
-function UI.easterEgg()
-  local cls = Core.readString(UnitClass, "player") or "?"
-  local msg = "i am a noob " .. cls
-  local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
-  if send then pcall(send, msg, "SAY") end
-end
-
 -- actions from DWD.lua: { start = fn, stop = fn, save = fn(name), discard = fn, defaultName = fn }
 function UI.create(actions)
   if ui.frame then return ui.frame end
@@ -247,7 +239,7 @@ function UI.create(actions)
   -- the mini window block (timer)
   ui.miniRoot = CreateFrame("Frame", nil, f)
   ui.mini = DWD.Mini.build(ui.miniRoot, { actions = {
-    start = actions.start, stop = actions.stop, slash = UI.easterEgg,
+    start = actions.start, stop = actions.stop,
   } })
   local m = ui.mini
   m.close:SetScript("OnClick", function() UI.show(false) end)

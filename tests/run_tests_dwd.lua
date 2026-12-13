@@ -53,9 +53,7 @@ ui.startBtn:Click() kill("Murloc", 10, 12) ui.stopBtn:Click()
 ui.popup.discard:Click() ui.popup.discard:Click()
 assert(#DWDDB.history == 2 and DWD.Core.S.state == "ready")
 
--- easter egg
-rawget(ui.slashTag, "scripts").OnClick(ui.slashTag)
-print("said:", said[1])
+print("said anything:", #said)
 
 -- expand downwards / tabs
 ui.expandBtn:Click()

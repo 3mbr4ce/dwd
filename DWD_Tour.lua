@@ -36,7 +36,7 @@ Tour.STEPS = {
   { "Welcome to DWD – Ding When Done! This tour shows you every part of the addon. Use Next and Back, or end the tour at any time.", function() return ui.frame end, mini },
   { "The title bar. Drag the window with the left mouse button. Its top edge stays where you put it, so DWD always grows downwards.", function() return ui.mini.header end, mini },
   { "The key locks the window position, so you cannot drag it by accident.", function() return ui.lockBtn end, mini },
-  { "/dwd opens and hides DWD from the chat. Rumour has it that clicking this little tag does something, too ...", function() return ui.slashTag end, mini },
+  { "Type /dwd in the chat to show or hide DWD, /dwd help lists all commands.", function() return ui.slashTag end, mini },
   { "+ opens the big window with History, Compare and Settings. - makes DWD small again.", function() return ui.expandBtn end, mini },
   { "X or ESC hides DWD. Type /dwd or use the minimap button to bring it back.", function() return ui.closeBtn end, mini },
   { "Time to next level: how long you still need at the pace of this session's mob-kill XP.", function() return ui.timeBlock end, mini },

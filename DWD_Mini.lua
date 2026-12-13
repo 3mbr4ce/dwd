@@ -39,7 +39,7 @@ end
 -- Build
 ----------------------------------------------------------------------------------------------------
 
--- root: frame to build into. opts = { preview = bool, actions = { start, stop, expand, close, lock, slash } }
+-- root: frame to build into. opts = { preview = bool, actions = { start, stop, expand, close, lock } }
 function Mini.build(root, opts)
   opts = opts or {}
   local UI = DWD.UI
@@ -65,15 +65,12 @@ function Mini.build(root, opts)
   el.sub:SetJustifyH("LEFT")
   if el.sub.SetWordWrap then el.sub:SetWordWrap(false) end
 
-  -- "/dwd" is a hidden button (easter egg)
-  el.slash = CreateFrame("Button", nil, header)
+  -- "/dwd" tag
+  el.slash = CreateFrame("Frame", nil, header)
   el.slash:SetSize(34, 16)
   el.slash.text = Style.text(el.slash, 10, "textMuted")
   el.slash.text:SetPoint("CENTER")
   el.slash.text:SetText("/dwd")
-  if not opts.preview and opts.actions and opts.actions.slash then
-    el.slash:SetScript("OnClick", opts.actions.slash)
-  end
 
   el.lock = UI.button(header, 24, 24, nil, "slate")
   el.lock.icon = el.lock:CreateTexture(nil, "OVERLAY")
