@@ -1,0 +1,24 @@
+## Interface: 16001
+## Title: DWD - Ding When Done
+## Title-deDE: DWD - Ding When Done
+## Notes: Grind checker for WoW: Forever. START, kill mobs, STOP: time and kills to the next level from your mob-kill XP. Name and save sessions, compare them, simulate breaks, XP bar, minimap button (/dwd).
+## Notes-deDE: Grind-Checker für WoW: Forever. START, Mobs töten, STOPP: Zeit und Kills bis zum nächsten Level aus deiner Mob-Kill-XP. Sitzungen benennen, speichern und vergleichen, Pausen simulieren, XP-Leiste, Minikarten-Knopf (/dwd).
+## Author: 3mbr4ce
+## Version: 0.3.0
+## X-License: All Rights Reserved
+## X-Website: https://github.com/3mbr4ce/DWD
+## SavedVariables: DWDDB
+## IconTexture: Interface\AddOns\DWD\Media\Icon
+
+Locales\enUS.lua
+Locales\deDE.lua
+DWD_Style.lua
+DWD_Core.lua
+DWD_Stats.lua
+DWD_DB.lua
+DWD_UI.lua
+DWD_Mini.lua
+DWD_Tabs.lua
+DWD_Extras.lua
+DWD_Tour.lua
+DWD.lua
