@@ -60,13 +60,11 @@ The addon had its three letters before it had a name. D, W, D sit right under yo
 
 ## Author
 
-Made by **3mbr4ce** · [Linktree](https://linktr.ee/3mbr4ce)
+Made by **3mbr4ce**. More of my addons for WoW Forever, all free, are on [CurseForge](https://www.curseforge.com/members/3mbr4ce/projects).
 
-My addons for WoW Forever, all free:
-
-* [DSD - Deal Some Death](https://github.com/3mbr4ce/dsd): world PvP kills, deaths and assists, kill streaks and an announcer, shared with your friends
-* [DWD - Ding When Done](https://github.com/3mbr4ce/dwd): grind tracker: time and kills left to your next level
-* [AWA - Azeroth Weighing & Assay](https://github.com/3mbr4ce/AWA): mining and herbalism sessions and what your haul is worth
+* [Linktree](https://linktr.ee/3mbr4ce)
+* [My addons on CurseForge](https://www.curseforge.com/members/3mbr4ce/projects)
+* [Ko-fi](https://ko-fi.com/T1Y62C3ZJB)
 
 Found a bug or have an idea? Open an [issue on GitHub](https://github.com/3mbr4ce/dwd/issues).
 ***

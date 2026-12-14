@@ -13,7 +13,7 @@ New
 * **Addon compartment**: DWD is in the addon list under the minimap.
 * **Minimap button tooltip** shows what DWD is doing right now (running, not saved yet, or how many sessions are saved).
 * New icon and logo, bigger title bar with name, `/dwd` and version in the big window.
-* About text and links updated (Linktree, YouTube, DSD, DWD and AWA on GitHub).
+* About text and links updated (Linktree, my addons on CurseForge, Ko-fi).
 * Tour: 39 steps, now also for demo mode, the Options page and the resize grip.
 
 Changed

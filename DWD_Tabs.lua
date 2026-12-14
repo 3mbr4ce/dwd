@@ -761,16 +761,14 @@ UI.ABOUT_TEXT = "Hey, I'm 3mbr4ce. Right now I spend most of my time in WoW Fore
   .. "but I know the game, my class and addons really well.\n\n"
   .. "DWD started with one question while grinding: how long until the next ding? It shows the time and kills left "
   .. "to your next level, and names, saves and compares your grind sessions, so you can see which spot really pays off.\n\n"
-  .. "I build my addons for the way I play (DSD for world PvP, DWD for grinding, AWA for mining and herbalism) "
-  .. "and figured some of you might enjoy them too. Everything is free to use. If DWD makes your grinding a little "
-  .. "more fun, feel free to buy me a coffee (link on my Linktree). No obligation at all, I'm glad you're here either way."
+  .. "I build my addons for the way I play and figured some of you might enjoy them too. You'll find all of them on "
+  .. "my CurseForge page. Everything is free to use. If DWD makes your grinding a little more fun, feel free to buy "
+  .. "me a coffee on Ko-fi. No obligation at all, I'm glad you're here either way."
 
 UI.LINKS = {
   { "Linktree", "https://linktr.ee/3mbr4ce" },
-  { "YouTube", "https://www.youtube.com/@3mbr4ce" },
-  { "DSD (GitHub)", "https://github.com/3mbr4ce/dsd" },
-  { "DWD (GitHub)", "https://github.com/3mbr4ce/dwd" },
-  { "AWA (GitHub)", "https://github.com/3mbr4ce/AWA" },
+  { "CurseForge", "https://www.curseforge.com/members/3mbr4ce/projects" },
+  { "Ko-fi", "https://ko-fi.com/T1Y62C3ZJB" },
 }
 
 -- read-only text field: the URL can be selected and copied with Ctrl+C
