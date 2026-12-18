@@ -11,7 +11,7 @@ local ui = {}
 DWD.ui = ui
 UI.ui = ui
 
-UI.VERSION = "0.4.0"
+UI.VERSION = "3.0.0"
 DWD.VERSION = UI.VERSION
 UI.EXP_W = 620           -- inner width expanded (minimized: settings.miniWidth)
 UI.TAB_H = 24

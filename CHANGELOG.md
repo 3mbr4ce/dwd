@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.0.0 (2026-12-18)
+* About, README and LICENSE now link to Linktree, my addons on CurseForge and Ko-fi.
+* The About text points to CurseForge for my other addons.
+
 ## 0.4.0 (2026-12-13)
 New
 * **Demo mode** (Settings > General or `/dwd demo`): ten made-up sessions, a running session, a filled XP bar and a
@@ -13,7 +17,7 @@ New
 * **Addon compartment**: DWD is in the addon list under the minimap.
 * **Minimap button tooltip** shows what DWD is doing right now (running, not saved yet, or how many sessions are saved).
 * New icon and logo, bigger title bar with name, `/dwd` and version in the big window.
-* About text and links updated (Linktree, my addons on CurseForge, Ko-fi).
+* About text and links updated (Linktree, YouTube, DSD, DWD and AWA on GitHub).
 * Tour: 39 steps, now also for demo mode, the Options page and the resize grip.
 
 Changed

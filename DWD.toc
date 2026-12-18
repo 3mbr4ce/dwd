@@ -4,7 +4,7 @@
 ## Notes: Grind tracker for World of Warcraft: Forever. Time and kills left to your next level, named sessions, history, compare, XP bar and more (/dwd).
 ## Notes-deDE: Grind-Tracker für World of Warcraft: Forever. Zeit und Kills bis zum nächsten Level, benannte Sitzungen, Verlauf, Vergleich, XP-Leiste und mehr (/dwd).
 ## Author: 3mbr4ce
-## Version: 0.4.0
+## Version: 3.0.0
 ## X-License: All Rights Reserved
 ## X-Website: https://github.com/3mbr4ce/dwd
 ## SavedVariables: DWDDB

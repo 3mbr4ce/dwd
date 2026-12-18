@@ -4,7 +4,7 @@
 
 Grind tracker for World of Warcraft: Forever. Press START, kill mobs, and DWD tells you how long and how many kills are left until your next level. It saves, names and compares your grind sessions, so you can see which spot really pays off. Type **`/dwd`**.
 
-**Version 0.4.0.** English and German, switchable live in the settings. Please report what you see in game.
+**Version 3.0.0.** English and German, switchable live in the settings. Please report what you see in game.
 
 <p align="center">
   <img src="docs/img/dwd-01-mini.png" alt="The small window" width="49%">
@@ -45,7 +45,7 @@ Limits:
 * If the game hides your XP (for example in some restricted areas), DWD shows `XP HIDDEN` and doesn't guess.
 
 ## Installation
-1. Download **DWD-0.4.0.zip** from [Releases](https://github.com/3mbr4ce/dwd/releases) and put the **`DWD`**
+1. Download **DWD-3.0.0.zip** from [Releases](https://github.com/3mbr4ce/dwd/releases) and put the **`DWD`**
    folder into `<WoW Forever>/_forever_/Interface/AddOns/` (the folder must contain `DWD.toc` directly).
 2. Start the game, then type `/dwd`.
 
