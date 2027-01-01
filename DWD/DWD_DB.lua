@@ -4,7 +4,7 @@ local _, DWD = ...
 local DB = {}
 DWD.DB = DB
 
-DB.VERSION = 3
+DB.VERSION = 4
 DB.MAX_HISTORY = 50
 
 DB.DEFAULTS = {
@@ -13,20 +13,21 @@ DB.DEFAULTS = {
   bgOpacity = 100,         -- background opacity in percent (30-100)
   strictKills = true,      -- kill = XP delta + kill message; false = every non-quest XP delta counts
   debug = false,           -- print how every XP delta was classified
-  skin = "modern",         -- "modern" | "classic"
+  skin = "modern",         -- "modern" | "classic" (the Blizzard look)
   scale = 100,             -- window size in percent (70-150)
   fontScale = 100,         -- font size in percent (80-140)
   language = "auto",       -- "auto" | "enUS" | "deDE"
-  advancedCompare = false, -- kill log side window + simulator in the Compare tab
-  simDuration = 60,        -- simulator: total minutes
-  simEvery = 30,           -- simulator: minutes of play between breaks
-  simBreak = 5,            -- simulator: minutes per break
+  sidebar = true,          -- Home: the column of this session
+  showAll = false,         -- Settings: "Show all settings"
+  simDuration = 60,        -- Plan a session: total minutes
+  simEvery = 30,           -- minutes of play between breaks
+  simBreak = 5,            -- minutes per break
   -- mini window layout
   miniHidden = {},         -- element name -> true when removed
   miniOrder = { "readout", "controls", "detail", "hint" },
   miniWidth = 400,
   miniCompact = false,
-  numberSize = 17,
+  numberSize = 26,
   -- XP bar under the mini window
   xpBar = false,
   xpSegments = 10,
@@ -48,9 +49,6 @@ DB.DEFAULTS = {
   minimapAngle = 220,
   -- tour
   tourSeen = false,
-  -- big window size (resize grip)
-  expWidth = 620,
-  expExtraH = 0,
 }
 
 local function copy(v)
@@ -67,6 +65,14 @@ function DB.ensure()
   if type(db.settings) ~= "table" then db.settings = {} end
   for k, v in pairs(DB.DEFAULTS) do
     if db.settings[k] == nil or type(db.settings[k]) ~= type(v) then db.settings[k] = copy(v) end
+  end
+  if (tonumber(db.dbVersion) or 0) < 4 then
+    -- 5.0.0: Start and Stop are one button; the numbers got bigger (only when you never changed them)
+    local s, h = db.settings, db.settings.miniHidden
+    if h.start and h.stop then h.button = true end
+    h.start, h.stop = nil, nil
+    if s.numberSize == 17 then s.numberSize = DB.DEFAULTS.numberSize end
+    s.advancedCompare, s.expWidth, s.expExtraH = nil, nil, nil
   end
   -- the row order must hold every row exactly once
   local order, seen = {}, {}
@@ -109,7 +115,7 @@ end
 -- demo mode never changes saved data
 local function demoBlocked()
   if DWD.Demo and DWD.Demo.on then
-    if DWD.UI then DWD.UI.say(DWD.L["Demo mode: nothing is saved."]) end
+    if DWD.UI then DWD.UI.say(DWD.L["Sample data: nothing is saved."]) end
     return true
   end
   return false

@@ -63,6 +63,7 @@ function Demo.build()
   -- the "running" demo session
   local live = makeRecord(0, SPOTS[8], 0, 22, 1.08)
   live.id, live.live, live.name, live.endState = "live", true, nil, "running"
+  live.excludedQuest, live.excludedOther = 420, 0
   Demo.live = live
 end
 
@@ -73,7 +74,7 @@ function Demo.compute()
   local perMin = r.xp / (r.duration / 60)
   return {
     state = "running", kills = r.kills, xpGained = r.xp, elapsed = r.duration,
-    excludedQuest = 0, excludedOther = 0, startNeeded = r.xp + xpLeft, pending = 0, archived = false,
+    excludedQuest = r.excludedQuest, excludedOther = r.excludedOther, startNeeded = r.xp + xpLeft, pending = 0, archived = false,
     xpLeft = xpLeft, xpPerMin = perMin, xpPerKill = r.xp / r.kills,
     timeLeft = xpLeft / perMin * 60, killsLeft = math.ceil(xpLeft / (r.xp / r.kills)),
   }
@@ -86,15 +87,18 @@ end
 
 function Demo.set(on)
   local UI = DWD.UI
-  Demo.on = on and true or false
+  on = on and true or false
+  if on == Demo.on then return end
+  Demo.on = on
   if Demo.on then
     Demo.build()
     UI.sel.a, UI.sel.b = Demo.history[3].id, Demo.history[1].id
-    UI.say(DWD.L["Demo mode on: made-up data only, nothing is saved."])
+    UI.say(DWD.L["Sample data is on. Nothing is saved."])
   else
     UI.sel.a, UI.sel.b = nil, nil
-    UI.say(DWD.L["Demo mode off: your own data is back."])
+    UI.say(DWD.L["Sample data is off. Your own data is back."])
   end
-  UI.layout()
+  UI.ui.picked = nil
+  DWD.Mini.applyAll()
   UI.refreshAll()
 end

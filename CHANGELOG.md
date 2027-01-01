@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.0.0 (2027-01-01)
+**Welcome to the WASD AddOn Suite.** AWA, DSD, DWD and WSW now belong together: same look, same version number, and an update every second Saturday.
+
+### New
+* DWD is now part of the WASD AddOn Suite by 3mbr4ce.
+* The About page shows all four addons of the suite, in English and German: Settings > About DWD, or `/dwd about`.
+* DWD has the look of the suite: one big window with Home, History, Compare and Settings, and the small window in the same style.
+
+### Changed
+* The extra window for the advanced comparison is gone. In depth and Plan a session are now pages of Compare, always there.
+* The corner for changing the window size is gone. Window size is a slider in Settings > General.
+* The settings are sorted into fewer pages, with a search. Rarely used ones are behind "Show all settings".
+* The tour is shorter: 11 steps instead of 39.
+* No donation link in the game any more. Linktree stays.
+* Your sessions and settings from 3.0.0 stay. If you never changed the number size, it gets the new, bigger one.
+
 ## 3.0.0 (2026-12-18)
 * About, README and LICENSE now link to Linktree, my addons on CurseForge and Ko-fi.
 * The About text points to CurseForge for my other addons.

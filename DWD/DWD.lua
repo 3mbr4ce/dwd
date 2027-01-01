@@ -1,16 +1,15 @@
 -- DWD: Ding When Done
--- Grind checker for WoW: Forever (Interface 16001). Press START, kill mobs, press STOP: DWD averages the
+-- Grind checker for WoW: Forever (Interface 16001). Press Start, kill mobs, press Stop and save: DWD averages the
 -- XP of the mob kills in between and tells you how long and how many kills are left until the next level.
--- v0.3: STOP -> name -> SAVE (saves and starts fresh), customizable mini window, XP bar, visibility rules,
--- minimap button, side window for the advanced comparison, guided tour, About.
--- Files: DWD_Core (logic), DWD_Stats (math), DWD_DB (SavedVariables), DWD_Style (skins),
---        DWD_UI (window, widgets, popup), DWD_Mini (timer block), DWD_Tabs (History / Compare / Settings),
---        DWD_Extras (XP bar, visibility, minimap), DWD_Tour (tour), this file (events, slash).
+-- Files: Suite (texts of the WASD AddOn Suite), DWD_Theme (look and parts), DWD_Core (counting), DWD_Stats (math),
+--        DWD_DB (saved data), DWD_Demo (sample data), DWD_UI (big window, popup), DWD_Mini (small window),
+--        DWD_Extras (XP bar, when to show, minimap), DWD_Pages (Home, History, Compare), DWD_Settings (settings, About),
+--        DWD_Tour (tour), DWD_Options (the game's Options page), this file (sessions, events, /dwd).
 
 local ADDON_NAME, DWD = ...
 
 local L = DWD.L
-local Core, DB, UI, Style = DWD.Core, DWD.DB, DWD.UI, DWD.Style
+local Core, DB, UI, Mini = DWD.Core, DWD.DB, DWD.UI, DWD.Mini
 local say = UI.say
 local DWD_VERSION = UI.VERSION
 
@@ -36,7 +35,7 @@ local function finish(now)
 end
 
 local function saveSession(name)
-  if DWD.Demo and DWD.Demo.on then return end
+  if DWD.Demo.on then return end
   local now = GetTime()
   if Core.S.state == "ready" then return end
   finish(now)
@@ -45,7 +44,7 @@ local function saveSession(name)
     rec.name = (name and name ~= "") and name or defaultName()
     rec = DB.addRecord(rec)
     UI.onRecordArchived(rec)
-    say(string.format(L["Session saved as #%d: %s"], rec.id, rec.name))
+    say(string.format(L["Session saved: %s"], rec.name))
   elseif (Core.S.kills or 0) == 0 then
     say(L["No kills in this session, nothing to save."])
   end
@@ -57,7 +56,7 @@ end
 local function discardSession()
   Core.reset()
   if DWD.ui.popup then DWD.ui.popup:Hide() end
-  say(L["Session discarded."])
+  say(L["Session thrown away."])
   UI.refreshAll()
 end
 
@@ -66,13 +65,13 @@ end
 ----------------------------------------------------------------------------------------------------
 
 local function startSession()
-  if DWD.Demo and DWD.Demo.on then UI.say(L["Demo mode is on: turn it off in Settings > General to track."]) return end
+  if DWD.Demo.on then UI.say(L["Sample data is on. Switch it off in Settings > Data and help to start."]) return end
   local ok, why = Core.start(GetTime())
   if ok then
     say(string.format(L["Session started. XP needed: %s"], UI.int(Core.S.startNeeded or 0)))
   else
     local map = {
-      state = L["the last session is not saved yet: press SAVE first"],
+      state = L["the last session is not saved yet"],
       max = L["max level"], xpoff = L["XP gain is off"], secret = L["XP is hidden by the game"],
     }
     say(string.format(L["Cannot start: %s"], map[why] or L["XP could not be read"]))
@@ -82,7 +81,7 @@ end
 
 -- STOP while running; SAVE (same button) once stopped
 local function stopSession()
-  if DWD.Demo and DWD.Demo.on then UI.say(L["Demo mode is on: turn it off in Settings > General to track."]) return end
+  if DWD.Demo.on then UI.say(L["Sample data is on. Switch it off in Settings > Data and help to start."]) return end
   local st = Core.S.state
   if st == "running" then
     finish(GetTime())
@@ -153,7 +152,7 @@ local restored = false
 
 -- the session stopped itself because of a level-up
 local function onLeveled()
-  say(L["Level up! Session stopped. Name it and press SAVE to keep it."])
+  say(L["Ding! The session has stopped. Give it a name to keep it."])
   UI.refreshAll()
   UI.openSavePopup(false)               -- no keyboard focus: you may be in combat
 end
@@ -172,13 +171,12 @@ local function onEvent(_, event, arg1, arg2)
     end
     UI.create({ start = startSession, stop = stopSession, save = saveSession, discard = discardSession,
                 defaultName = defaultName })
-    UI.buildTabs()
     DWD.Extras.build()
     DWD.Options.register()
     UI.applyAppearance()
-    UI.restorePosition()
-    UI.applyLockState()
-    UI.setExpanded(false)                 -- always starts minimized
+    Mini.restorePosition()
+    Mini.setLocked(st.locked)
+    Mini.applyAll()
     DWD.Extras.updateVisibility()
     UI.refreshAll()
   elseif event == "PLAYER_ENTERING_WORLD" then
@@ -219,6 +217,7 @@ local function onEvent(_, event, arg1, arg2)
     DWD.Extras.updateVisibility()
   elseif event == "PLAYER_LOGOUT" then
     -- an unsaved session survives the logout as STOPPED; the name popup comes back after login
+    DWD.Tour.stop(true)
     DB.ensure()
     local now = GetTime()
     if Core.S.state == "running" then Core.flush(now) end
@@ -235,15 +234,13 @@ local function onUpdate(_, elapsed)
   tickAcc = 0
   local now = GetTime()
   Core.update(now)
-  if not DWD.ui.anchored then UI.normalizeAnchor() end
+  if not DWD.ui.anchored then Mini.keepAnchor() end
   DWD.Extras.tick()
   local shown = DWD.ui.frame and DWD.ui.frame:IsShown()
   if shown then UI.refreshTimer() end
   if pageAcc >= 1 then
     pageAcc = 0
-    if shown and DWD.ui.expanded and UI.activeTab ~= "settings" and Core.S.state == "running" then
-      UI.refreshPage()
-    end
+    if UI.bigShown() and UI.activeTab ~= "settings" and Core.S.state == "running" then UI.refresh() end
   end
 end
 eventFrame:SetScript("OnUpdate", onUpdate)
@@ -252,25 +249,27 @@ eventFrame:SetScript("OnUpdate", onUpdate)
 -- Slash command
 ----------------------------------------------------------------------------------------------------
 
+local HELP = {
+  { "/dwd", "show or hide the small window" },
+  { "/dwd start | stop | save | discard", "start, stop, save or throw away a session" },
+  { "/dwd home | history | compare | settings", "open that page" },
+  { "/dwd expand | collapse", "open or close the big window" },
+  { "/dwd tour", "the guided tour" },
+  { "/dwd demo", "sample data on or off" },
+  { "/dwd about", "about DWD and the other addons" },
+  { "/dwd lock | unlock", "lock or unlock the small window" },
+  { "/dwd reset-window", "put both windows back" },
+  { "/dwd lang en | de | auto", "language" },
+  { "/dwd skin modern | blizzard", "look" },
+  { "/dwd opacity 30-100", "background" },
+  { "/dwd status", "the current numbers in the chat" },
+  { "/dwd check", "a test for the case that DWD does not count" },
+  { "/dwd strict on | off", "count only kills with a kill message, or all XP except quests" },
+  { "/dwd debug on | off", "show every XP gain in the chat" },
+}
 local function printHelp()
-  say("DWD " .. DWD_VERSION .. " - Ding When Done")
-  say("  /dwd - " .. L["show or hide the window"])
-  say("  /dwd start | stop | save - " .. L["same as the buttons"])
-  say("  /dwd discard - " .. L["throw the stopped session away"])
-  say("  /dwd tour - " .. L["guided tour"])
-  say("  /dwd settings - " .. L["open the settings"])
-  say("  /dwd about - " .. L["DWD's page in the game's Options > AddOns"])
-  say("  /dwd demo - " .. L["demo mode on / off (made-up data)"])
-  say("  /dwd expand | collapse - " .. L["big window with history, compare, settings"])
-  say("  /dwd history | compare | settings - " .. L["open that tab"])
-  say("  /dwd lock | unlock - " .. L["lock the window position"])
-  say("  /dwd status - " .. L["print the current numbers"])
-  say("  /dwd check - " .. L["diagnostic dump (is XP readable? do kill messages arrive?)"])
-  say("  /dwd lang auto|en|de - " .. L["language"])
-  say("  /dwd skin modern|blizzard - " .. L["style"])
-  say("  /dwd opacity <30-100> - " .. L["background opacity"])
-  say("  /dwd strict on|off - " .. L["count kills only with kill message (on) or every non-quest XP (off)"])
-  say("  /dwd debug on|off - " .. L["print how each XP gain was classified"])
+  say("DWD " .. DWD_VERSION .. " - " .. DWD.TAGLINE)
+  for _, h in ipairs(HELP) do say("  " .. h[1] .. " - " .. L[h[2]]) end
 end
 
 local function printStatus()
@@ -293,22 +292,25 @@ SlashCmdList["DWD"] = function(msg)
   rest = string.lower(rest or "")
   local st = DB.settings()
   if cmd == "" or cmd == "toggle" then
-    UI.show(not (DWD.ui.frame and DWD.ui.frame:IsShown()))
-  elseif cmd == "show" then UI.show(true)
-  elseif cmd == "hide" then UI.show(false)
-  elseif cmd == "start" then UI.show(true) startSession()
+    Mini.show()
+  elseif cmd == "show" then Mini.show(true)
+  elseif cmd == "hide" then Mini.show(false)
+  elseif cmd == "start" then Mini.show(true) startSession()
   elseif cmd == "stop" then stopSession()
-  elseif cmd == "save" then UI.show(true) stopSession()
+  elseif cmd == "save" then Mini.show(true) stopSession()
   elseif cmd == "discard" or cmd == "reset" then discardSession()
   elseif cmd == "tour" then DWD.Tour.start()
-  elseif cmd == "expand" then UI.show(true) UI.setExpanded(true)
-  elseif cmd == "collapse" or cmd == "mini" then UI.setExpanded(false)
-  elseif cmd == "about" then DWD.Options.open()
+  elseif cmd == "expand" then UI.showBig(true)
+  elseif cmd == "collapse" or cmd == "mini" then UI.showBig(false)
+  elseif cmd == "about" then DWD.Settings.open("about")
   elseif cmd == "demo" then DWD.Demo.set(not DWD.Demo.on)
-  elseif cmd == "history" or cmd == "compare" or cmd == "settings" then
-    UI.show(true) UI.setExpanded(true) UI.selectTab(cmd)
-  elseif cmd == "lock" then UI.setLocked(true) say(L["Window locked."])
-  elseif cmd == "unlock" then UI.setLocked(false) say(L["Window unlocked."])
+  elseif cmd == "home" or cmd == "history" or cmd == "compare" or cmd == "settings" then UI.showBig(true, cmd)
+  elseif cmd == "reset-window" then
+    Mini.resetPosition()
+    UI.resetBig()
+    Mini.show(true)
+  elseif cmd == "lock" then Mini.setLocked(true) UI.refresh() say(L["Window locked."])
+  elseif cmd == "unlock" then Mini.setLocked(false) UI.refresh() say(L["Window unlocked."])
   elseif cmd == "status" then printStatus()
   elseif cmd == "check" then runCheck()
   elseif cmd == "lang" or cmd == "language" then
@@ -319,8 +321,7 @@ SlashCmdList["DWD"] = function(msg)
     if rest == "blizzard" then rest = "classic" end
     if rest == "modern" or rest == "classic" then
       st.skin = rest
-      UI.applyAppearance()
-      UI.refreshAll()
+      DWD.Settings.changed()
     end
     say("skin " .. (st.skin == "classic" and "blizzard" or st.skin))
   elseif cmd == "opacity" then
@@ -328,7 +329,7 @@ SlashCmdList["DWD"] = function(msg)
     if n then
       if n < 30 then n = 30 elseif n > 100 then n = 100 end
       st.bgOpacity = n
-      Style.applyBackgroundOpacity(n)
+      DWD.Settings.changed()
       say("opacity " .. n)
     else
       say("/dwd opacity <30-100>")
@@ -338,7 +339,7 @@ SlashCmdList["DWD"] = function(msg)
       st.strictKills = (rest == "on")
       Core.strict = st.strictKills
     end
-    say(Core.strict and L["Counting: kill = XP + kill message (strict)"] or L["Counting: every XP gain except quests (lenient)"])
+    say(Core.strict and L["Counting only XP with a kill message (strict)."] or L["Counting all XP except quests."])
   elseif cmd == "debug" then
     if rest == "on" or rest == "off" then st.debug = (rest == "on") end
     say("debug " .. (st.debug and "on" or "off"))
@@ -351,7 +352,7 @@ end
 
 -- the game's addon compartment (named in the TOC)
 function DWD_OnAddonCompartmentClick()
-  UI.show()
+  Mini.show()
 end
 
 -- test hooks (no effect in game)

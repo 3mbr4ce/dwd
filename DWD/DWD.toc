@@ -1,10 +1,10 @@
 ## Interface: 16001
 ## Title: DWD - Ding When Done
 ## Title-deDE: DWD - Ding When Done
-## Notes: Grind tracker for World of Warcraft: Forever. Time and kills left to your next level, named sessions, history, compare, XP bar and more (/dwd).
-## Notes-deDE: Grind-Tracker für World of Warcraft: Forever. Zeit und Kills bis zum nächsten Level, benannte Sitzungen, Verlauf, Vergleich, XP-Leiste und mehr (/dwd).
+## Notes: Shows the time and kills left until your next level, and saves and compares your grinds (/dwd). Part of WASD AddOn Suite by 3mbr4ce.
+## Notes-deDE: Zeigt dir, wie viel Zeit und wie viele Kills dir bis zum nächsten Level fehlen, und speichert und vergleicht deine Grinds (/dwd). Teil der WASD AddOn Suite von 3mbr4ce.
 ## Author: 3mbr4ce
-## Version: 3.0.0
+## Version: 5.0.0
 ## X-License: All Rights Reserved
 ## X-Website: https://github.com/3mbr4ce/dwd
 ## SavedVariables: DWDDB
@@ -14,16 +14,17 @@
 
 Locales\enUS.lua
 Locales\deDE.lua
-DWD_Style.lua
-DWD_Widgets.lua
+Suite.lua
+DWD_Theme.lua
 DWD_Core.lua
 DWD_Stats.lua
 DWD_DB.lua
 DWD_Demo.lua
 DWD_UI.lua
 DWD_Mini.lua
-DWD_Tabs.lua
 DWD_Extras.lua
+DWD_Pages.lua
+DWD_Settings.lua
 DWD_Tour.lua
 DWD_Options.lua
 DWD.lua
